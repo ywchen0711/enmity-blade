@@ -1,0 +1,35 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { color: #e8e0d0; font-family: Georgia, "Times New Roman", serif; -webkit-tap-highlight-color: transparent; user-select: none; }
+#view { position: fixed; inset: 0; width: 100vw; height: 100vh; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+#start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2vh; cursor: pointer;
+  background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 10, 0.25), rgba(0, 0, 6, 0.8)); opacity: 0; transition: opacity 0.6s; }
+body.ready #start { opacity: 1; }
+#start[hidden] { display: none; }
+#start .title { font: 700 clamp(44px, min(14vh, 20vw), 150px) "DFKai-SB", "BiauKai", "Kaiti TC", "STKaiti", "KaiTi", "Noto Serif TC", serif; color: #f6eedc;
+  text-shadow: 0 0 0.25em rgba(190, 20, 30, 0.9), 0 0 0.05em #000; letter-spacing: 0.1em; }
+#start .sub { letter-spacing: 0.35em; font-size: clamp(11px, 2vh, 18px); color: #a9b8d4; }
+#start .hint { font-size: clamp(11px, 1.7vh, 15px); color: #7f8ba3; }
+button { font: inherit; cursor: pointer; }
+#play, #replay { margin-top: 1vh; padding: 0.7em 1.6em; font-size: clamp(15px, 2.6vh, 24px); color: #f6eedc; background: rgba(120, 10, 20, 0.55);
+  border: 1px solid rgba(255, 210, 190, 0.55); border-radius: 2px; letter-spacing: 0.12em; box-shadow: 0 0 24px rgba(190, 20, 30, 0.45);
+  font-family: "DFKai-SB", "BiauKai", "Kaiti TC", "STKaiti", "KaiTi", Georgia, serif; }
+#play:hover, #replay:hover { background: rgba(160, 20, 30, 0.75); }
+#replay { position: fixed; left: 50%; bottom: max(2.2vh, env(safe-area-inset-bottom)); transform: translateX(-50%); animation: rise 0.6s ease-out; }
+#replay[hidden] { display: none; }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+#snd { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); width: 44px; height: 44px; font-size: 22px;
+  background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; color: #fff; z-index: 5; }
+#credit { position: fixed; left: 10px; bottom: max(6px, env(safe-area-inset-bottom)); font-size: 11px; color: #5d6780; text-decoration: none; z-index: 5; }
+#credit:hover { color: #9aa6c0; }
+#start .rotate { display: none; font-size: 13px; color: #b08a7a; }
+body.portrait #start .rotate { display: block; }
+#nav { position: fixed; top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); display: flex; gap: 4px; z-index: 5;
+  opacity: 0.55; transition: opacity 0.3s; flex-wrap: wrap; max-width: calc(100vw - 80px); }
+#nav:hover, #nav:focus-within { opacity: 1; }
+#nav[hidden] { display: none; }
+#nav button { min-width: 34px; height: 34px; padding: 0 6px; font: 700 16px "DFKai-SB", "BiauKai", "Kaiti TC", "STKaiti", "KaiTi", serif; color: #e8dccb;
+  background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 220, 200, 0.25); border-radius: 2px; }
+#nav button.on { background: rgba(140, 14, 24, 0.75); border-color: rgba(255, 210, 190, 0.6); color: #fff; }
+#nav button.skip { padding: 0 10px; font-size: 14px; }
+#nav button:hover { background: rgba(160, 20, 30, 0.6); }
+#credit { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; }
